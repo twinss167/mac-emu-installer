@@ -9,14 +9,27 @@ if ! command -v whiptail &> /dev/null; then
     brew install newt --quiet
 fi
 
-# 2. Launch the Menu
-choices=$(whiptail --title "Mac Emulation Suite Installer" --checklist "Spacebar to select, Enter to confirm (Cancel to exit):" 18 60 6 \
-    "astris" "Astris (Switch) - Direct Git" OFF \
-    "azahar" "Azahar (3DS) - Direct Git" OFF \
-    "dolphin" "Dolphin (GameCube/Wii)" OFF \
-    "pcsx2" "PCSX2 (PlayStation 2)" OFF \
-    "retroarch" "RetroArch (Metal API)" OFF \
-    "rpcs3" "RPCS3 (PlayStation 3)" OFF 3>&1 1>&2 2>&3)
+# 2. Launch the Master Menu (Grouped by Tier, Alphabetized within Tiers)
+choices=$(whiptail --title "Master Mac Emulation Suite" --checklist "Spacebar to select, Enter to confirm (Cancel to exit):" 22 75 14 \
+    "astris" "[TIER 1] Astris (Switch) - Direct Git" OFF \
+    "azahar" "[TIER 1] Azahar (3DS) - Direct Git" OFF \
+    "dolphin" "[TIER 1] Dolphin (GameCube & Wii)" OFF \
+    "duckstation" "[TIER 1] DuckStation (PlayStation 1 Native Upscaling)" OFF \
+    "flycast" "[TIER 1] Flycast (SEGA Dreamcast/Naomi Arcade)" OFF \
+    "melonds" "[TIER 1] MelonDS (Nintendo DS Local Wi-Fi Emulation)" OFF \
+    "mesen" "[TIER 1] Mesen (NES High-Accuracy & HD Textures)" OFF \
+    "mgba" "[TIER 1] mGBA (Game Boy, GBC, & Game Boy Advance)" OFF \
+    "pcsx2" "[TIER 1] PCSX2 (PlayStation 2)" OFF \
+    "ppsspp" "[TIER 1] PPSSPP (PlayStation Portable up to 4K)" OFF \
+    "retroarch" "[TIER 1] RetroArch (Metal API All-In-One Frontend)" OFF \
+    "rpcs3" "[TIER 1] RPCS3 (PlayStation 3)" OFF \
+    "simple64" "[TIER 1] Simple64 (Nintendo 64 Glitch-Free Glides)" OFF \
+    "snes9x" "[TIER 1] Snes9x (Super Nintendo Feature-Rich Standard)" OFF \
+    "ares" "[TIER 2] Ares (Alternative: N64 & PS2 Backup Layout)" OFF \
+    "blastem" "[TIER 2] BlastEm (Alternative: SEGA Genesis Accuracy)" OFF \
+    "bsnes" "[TIER 2] bsnes (Alternative: Super Nintendo Cycle-Accuracy)" OFF \
+    "desmume" "[TIER 2] DeSmuME (Alternative: Nintendo DS Classic)" OFF \
+    "nestopia" "[TIER 2] Nestopia UE (Alternative: NES Lightweight Classic)" OFF 3>&1 1>&2 2>&3)
 
 # 3. Process choices
 for choice in $choices; do
